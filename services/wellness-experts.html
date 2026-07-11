@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured Wellness Experts &mdash; NirogiTanman</title>
+    <meta name="description" content="Consult our verified clinical and wellness practitioners, BAMS Ayurveda doctors, and lifestyle coaches.">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" href="../public/images/favicon.png">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header Placeholder -->
+    <header class="header" id="header-placeholder"></header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="experts-hero" style="padding-top: 150px; padding-bottom: 4rem; background-color: #F8F5EE;">
+        <div class="container experts-hero-container">
+            <!-- Left Side: Text and Filter -->
+            <div class="experts-hero-left">
+                <div class="hero-badge" style="margin-bottom: 1.2rem;">Wellness Experts</div>
+                <h1 class="hero-title" style="font-size: 3.2rem; margin-bottom: 1.2rem; color: #1D1D1D; text-align: left; line-height: 1.15;">Consult with Our Featured Wellness Experts</h1>
+                <p class="hero-description" style="color: #666666; font-size: 1.125rem; text-align: left; margin-bottom: 2rem; max-width: 600px;">
+                    Find the right specialist for your health needs. Search by name or filter by specialty.
+                </p>
+                <!-- Search and Filter Bar -->
+                <div class="experts-filter-bar-conformed">
+                    <input type="text" id="expert-search" class="experts-search-input" placeholder="Search experts by name...">
+                    <select id="specialty-filter" class="experts-filter-select">
+                        <option value="all">All Specialties</option>
+                        <option value="Ayurveda">Ayurveda</option>
+                        <option value="Yoga & Meditation">Yoga & Meditation</option>
+                        <option value="Nutrition">Nutrition</option>
+                        <option value="Integrative Medicine">Integrative Medicine</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Right Side: Circular Stats badges -->
+            <div class="experts-hero-right">
+                <!-- Pair 1 -->
+                <div class="experts-stats-pair">
+                    <div class="expert-stat-circle circle-large">
+                        <div class="stat-circle-num">50,000+</div>
+                        <div class="stat-circle-lbl">Happy Clients</div>
+                    </div>
+                    <div class="expert-stat-circle circle-small">
+                        <div class="stat-circle-num">1,800+</div>
+                        <div class="stat-circle-lbl">Verified Experts</div>
+                    </div>
+                </div>
+                <!-- Pair 2 -->
+                <div class="experts-stats-pair">
+                    <div class="expert-stat-circle circle-large">
+                        <div class="stat-circle-num">100%</div>
+                        <div class="stat-circle-lbl">Ayurvedic & Natural</div>
+                    </div>
+                    <div class="expert-stat-circle circle-small">
+                        <div class="stat-circle-num">4.8/5</div>
+                        <div class="stat-circle-lbl">User Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experts Listing Grid -->
+    <section class="section experts-grid-section" style="padding-top: 5rem !important; padding-bottom: 5rem !important;">
+        <div class="container">
+            <!-- Group: General Medicine -->
+            <div class="experts-category-wrapper" id="category-general-medicine">
+                <div class="experts-category-header">
+                    <h2>Ayurveda &amp; Wellness</h2>
+                    <span class="experts-count-badge">4 Experts</span>
+                </div>
+                
+                <div class="experts-cards-layout">
+                    <!-- Expert 1: Dr. Meera Sharma -->
+                    <div class="expert-card-item" data-specialty="Ayurveda">
+                        <div class="expert-card-price-badge">&#8377;700</div>
+                        <div class="expert-card-header-row">
+                            <img class="expert-card-avatar" src="../public/images/landing/dr_meera_sharma.png" alt="Dr. Meera Sharma">
+                            <div class="expert-card-identity">
+                                <div class="expert-card-name-row">
+                                    <h3 class="expert-card-name">Dr. Meera Sharma</h3>
+                                    <svg class="expert-verified-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+                                </div>
+                                <div class="expert-card-rating-badge">&#9733; 4.9</div>
+                            </div>
+                        </div>
+                        <p class="expert-card-title-text">Ayurveda Physician</p>
+                        <div class="expert-card-meta-list">
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>14+ Years Experience</span>
+                            </div>
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span>Hindi, English</span>
+                            </div>
+                        </div>
+                        <div class="expert-tags-container">
+                            <span class="expert-tag-badge">Panchakarma</span>
+                            <span class="expert-tag-badge">Chronic Disease Management</span>
+                            <span class="expert-tag-badge">Women's Wellness</span>
+                        </div>
+                        <button class="btn-book-expert">Book Now</button>
+                    </div>
+
+                    <!-- Expert 2: Acharya Raghav Joshi -->
+                    <div class="expert-card-item" data-specialty="Yoga & Meditation">
+                        <div class="expert-card-price-badge">&#8377;500</div>
+                        <div class="expert-card-header-row">
+                            <img class="expert-card-avatar" src="../public/images/landing/acharya_raghav_joshi.png" alt="Acharya Raghav Joshi">
+                            <div class="expert-card-identity">
+                                <div class="expert-card-name-row">
+                                    <h3 class="expert-card-name">Acharya Raghav Joshi</h3>
+                                    <svg class="expert-verified-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+                                </div>
+                                <div class="expert-card-rating-badge">&#9733; 4.8</div>
+                            </div>
+                        </div>
+                        <p class="expert-card-title-text">Yoga &amp; Meditation Expert</p>
+                        <div class="expert-card-meta-list">
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>11+ Years Experience</span>
+                            </div>
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span>Hindi, English</span>
+                            </div>
+                        </div>
+                        <div class="expert-tags-container">
+                            <span class="expert-tag-badge">Therapeutic Yoga</span>
+                            <span class="expert-tag-badge">Meditation</span>
+                            <span class="expert-tag-badge">Stress Management</span>
+                        </div>
+                        <button class="btn-book-expert">Book Now</button>
+                    </div>
+
+                    <!-- Expert 3: Nutritionist Kavya Verma -->
+                    <div class="expert-card-item" data-specialty="Nutrition">
+                        <div class="expert-card-price-badge">&#8377;600</div>
+                        <div class="expert-card-header-row">
+                            <img class="expert-card-avatar" src="../public/images/landing/kavya_verma.png" alt="Nutritionist Kavya Verma">
+                            <div class="expert-card-identity">
+                                <div class="expert-card-name-row">
+                                    <h3 class="expert-card-name">Nutritionist Kavya Verma</h3>
+                                    <svg class="expert-verified-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+                                </div>
+                                <div class="expert-card-rating-badge">&#9733; 4.9</div>
+                            </div>
+                        </div>
+                        <p class="expert-card-title-text">Ayurvedic Nutrition &amp; Dietetics</p>
+                        <div class="expert-card-meta-list">
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>8+ Years Experience</span>
+                            </div>
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span>Hindi, English</span>
+                            </div>
+                        </div>
+                        <div class="expert-tags-container">
+                            <span class="expert-tag-badge">Personalized Diet Plans</span>
+                            <span class="expert-tag-badge">Weight Management</span>
+                            <span class="expert-tag-badge">Gut Health</span>
+                        </div>
+                        <button class="btn-book-expert">Book Now</button>
+                    </div>
+
+                    <!-- Expert 4: Dr. Arjun Nair -->
+                    <div class="expert-card-item" data-specialty="Integrative Medicine">
+                        <div class="expert-card-price-badge">&#8377;800</div>
+                        <div class="expert-card-header-row">
+                            <img class="expert-card-avatar" src="../public/images/landing/dr_arjun_nair.png" alt="Dr. Arjun Nair">
+                            <div class="expert-card-identity">
+                                <div class="expert-card-name-row">
+                                    <h3 class="expert-card-name">Dr. Arjun Nair</h3>
+                                    <svg class="expert-verified-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+                                </div>
+                                <div class="expert-card-rating-badge">&#9733; 4.9</div>
+                            </div>
+                        </div>
+                        <p class="expert-card-title-text">Integrative &amp; Preventive Healthcare</p>
+                        <div class="expert-card-meta-list">
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>12+ Years Experience</span>
+                            </div>
+                            <div class="expert-meta-line">
+                                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span>English, Hindi, Malayalam</span>
+                            </div>
+                        </div>
+                        <div class="expert-tags-container">
+                            <span class="expert-tag-badge">Lifestyle Medicine</span>
+                            <span class="expert-tag-badge">Preventive Health</span>
+                            <span class="expert-tag-badge">Metabolic Wellness</span>
+                        </div>
+                        <button class="btn-book-expert">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Consult Section -->
+    <section class="section why-consult-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 4rem;">
+                <h2 style="font-size: 2.8rem; color: #1D1D1D;">Why Consult on NirogiTanman?</h2>
+                <p style="color: #666666;">Experience the best of natural treatment validated by modern care systems.</p>
+            </div>
+            
+            <div class="why-consult-grid">
+                <!-- Card 1 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>Expert Ayurvedic Guidance</h4>
+                    <p>Connect with experienced Ayurveda doctors and wellness specialists.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.833 21h8.334A2.83 2.83 0 0 0 19 18.167V5.833A2.83 2.83 0 0 0 16.167 3H7.833A2.83 2.83 0 0 0 5 5.833v12.334A2.83 2.83 0 0 0 7.833 21z"></path></svg>
+                    </div>
+                    <h4>Personalized Wellness Plans</h4>
+                    <p>Get customized diet, lifestyle & treatment plans tailored to you.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v19M5 12h14M12 12m-9 0a9 9 0 1 0 18 0 9 9 0 1 0-18 0"></path></svg>
+                    </div>
+                    <h4>Preventive & Holistic Approach</h4>
+                    <p>Focus on root cause, immunity boosting and long-term wellness.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>Secure & Confidential</h4>
+                    <p>Your health data and consultations are 100% private and safe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <footer class="footer" id="footer-placeholder"></footer>
+
+    <!-- JavaScript File -->
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Client-side search and filtering logic
+            const searchInput = document.getElementById('expert-search');
+            const specialtyFilter = document.getElementById('specialty-filter');
+            const cards = document.querySelectorAll('.expert-card-item');
+
+            function filterExperts() {
+                const query = searchInput.value.toLowerCase().trim();
+                const selectedSpecialty = specialtyFilter.value;
+
+                cards.forEach(card => {
+                    const name = card.querySelector('.expert-card-name').textContent.toLowerCase();
+                    const cardSpecialty = card.getAttribute('data-specialty');
+
+                    const matchesSearch = name.includes(query);
+                    const matchesSpecialty = selectedSpecialty === 'all' || cardSpecialty === selectedSpecialty;
+
+                    if (matchesSearch && matchesSpecialty) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Hide empty categories
+                const categories = document.querySelectorAll('.experts-category-wrapper');
+                categories.forEach(cat => {
+                    const visibleCards = cat.querySelectorAll('.expert-card-item[style*="display: flex"]');
+                    const allInCat = cat.querySelectorAll('.expert-card-item');
+                    
+                    // If filtering, check display style. If not filtering, they are flex.
+                    let visibleCount = 0;
+                    allInCat.forEach(c => {
+                        if (c.style.display !== 'none') visibleCount++;
+                    });
+
+                    if (visibleCount === 0) {
+                        cat.style.display = 'none';
+                    } else {
+                        cat.style.display = 'block';
+                        cat.querySelector('.experts-count-badge').textContent = `${visibleCount} Expert${visibleCount > 1 ? 's' : ''}`;
+                    }
+                });
+            }
+
+            if (searchInput && specialtyFilter) {
+                searchInput.addEventListener('input', filterExperts);
+                specialtyFilter.addEventListener('change', filterExperts);
+            }
+        });
+    </script>
+</body>
+</html>
+
+

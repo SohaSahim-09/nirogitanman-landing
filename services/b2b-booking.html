@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B Corporate Booking & camps &mdash; NirogiTanman</title>
+    <meta name="description" content="Book corporate wellness expert visits, wellness checkup camps, and health seminars for schools, colleges, and companies.">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" href="../public/images/favicon.png">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- Shared Header Placeholder -->
+    <header class="header" id="header-placeholder"></header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="b2b-hero" style="padding-top: 150px; padding-bottom: 3rem; background-color: #F8F5EE; text-align: center;">
+        <div class="container">
+            <div class="hero-badge" style="margin: 0 auto 1.2rem auto;">B2B Wellness Booking</div>
+            <h1 class="hero-title" style="font-size: 3rem; margin-bottom: 1rem; color: #1D1D1D;">Elevate Your Organization's Health</h1>
+            <p class="hero-description" style="margin: 0 auto; max-width: 650px; color: #666666; font-size: 1.125rem;">
+                Professional wellness expert visits, health camps, and awareness sessions tailored for schools, colleges, and corporate offices.
+            </p>
+        </div>
+    </section>
+
+    <!-- B2B Form Section -->
+    <section class="section b2b-form-section">
+        <div class="container">
+            <div style="max-width: 1100px; margin: 0 auto;">
+                <!-- Success Message (hidden by default) -->
+                <div id="form-success-alert" style="display: none; background-color: #EEF8C9; border: 1px solid #4F8657; border-radius: 12px; padding: 20px; margin-bottom: 30px; text-align: center;">
+                    <h3 style="color: #23311F; font-family: var(--font-heading), serif; font-size: 22px; margin-bottom: 6px;">Thank You!</h3>
+                    <p style="color: #4F8657; font-family: var(--font-sans), sans-serif; font-size: 15px; margin: 0;">Our workplace wellness team has received your enquiry. We will coordinate with you shortly.</p>
+                </div>
+
+                <form id="b2b-booking-form" novalidate>
+                    <div class="b2b-cards-grid-layout">
+                        <!-- Card 1: Organization Details -->
+                        <div class="b2b-grid-card">
+                            <div class="b2b-card-header">
+                                <div class="b2b-card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M9 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path></svg>
+                                </div>
+                                <div class="b2b-card-title-group">
+                                    <h3>Organization Details</h3>
+                                    <p class="b2b-card-subtitle">Tell us about your institution</p>
+                                </div>
+                            </div>
+                            <div class="b2b-card-fields">
+                                <div class="form-group">
+                                    <label for="org-name">Organization Name *</label>
+                                    <div class="input-with-icon-wrapper">
+                                        <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M9 21V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v12M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path></svg>
+                                        <input type="text" id="org-name" required placeholder="e.g. Acme Corp">
+                                    </div>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="org-type">Type *</label>
+                                        <select id="org-type" required>
+                                            <option value="School">School</option>
+                                            <option value="College">College</option>
+                                            <option value="Company" selected>Company</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="org-size">People Count *</label>
+                                        <div class="input-with-icon-wrapper">
+                                            <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                            <input type="number" id="org-size" required placeholder="Expected">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Contact Person -->
+                        <div class="b2b-grid-card">
+                            <div class="b2b-card-header">
+                                <div class="b2b-card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                </div>
+                                <div class="b2b-card-title-group">
+                                    <h3>Contact Person</h3>
+                                    <p class="b2b-card-subtitle">Who should we coordinate with?</p>
+                                </div>
+                            </div>
+                            <div class="b2b-card-fields">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name *</label>
+                                    <div class="input-with-icon-wrapper">
+                                        <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                        <input type="text" id="contact-name" required placeholder="e.g. John Doe">
+                                    </div>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="contact-email">Email *</label>
+                                        <div class="input-with-icon-wrapper">
+                                            <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                            <input type="email" id="contact-email" required placeholder="john@example.com">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contact-phone">Phone *</label>
+                                        <div class="input-with-icon-wrapper">
+                                            <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                            <input type="tel" id="contact-phone" required placeholder="+91 98765 43210">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Service & Schedule -->
+                        <div class="b2b-grid-card">
+                            <div class="b2b-card-header">
+                                <div class="b2b-card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                </div>
+                                <div class="b2b-card-title-group">
+                                    <h3>Service & Schedule</h3>
+                                    <p class="b2b-card-subtitle">When and what do you need?</p>
+                                </div>
+                            </div>
+                            <div class="b2b-card-fields">
+                                <div class="form-group">
+                                    <label for="service-type">Service Type *</label>
+                                    <select id="service-type" required>
+                                        <option value="Health Checkup Camp" selected>Health Checkup Camp</option>
+                                        <option value="Wellness Expert Visit">Wellness Expert Visit</option>
+                                        <option value="Wellness Awareness Session">Wellness Awareness Session</option>
+                                        <option value="Vaccination Camp">Vaccination Camp</option>
+                                    </select>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label for="preferred-date">Preferred Date *</label>
+                                        <div class="input-with-icon-wrapper">
+                                            <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                            <input type="date" id="preferred-date" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="preferred-time">Preferred Time *</label>
+                                        <div class="input-with-icon-wrapper">
+                                            <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                            <input type="time" id="preferred-time" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Location & Notes -->
+                        <div class="b2b-grid-card">
+                            <div class="b2b-card-header">
+                                <div class="b2b-card-icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </div>
+                                <div class="b2b-card-title-group">
+                                    <h3>Location & Notes</h3>
+                                    <p class="b2b-card-subtitle">Where should we arrive?</p>
+                                </div>
+                            </div>
+                            <div class="b2b-card-fields">
+                                <div class="form-group">
+                                    <label for="address">Full Address *</label>
+                                    <div class="input-with-icon-wrapper">
+                                        <svg class="input-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                        <input type="text" id="address" required placeholder="Street, City, State, ZIP">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="notes">Additional Notes</label>
+                                    <div class="input-with-icon-wrapper">
+                                        <svg class="input-inline-icon" style="top: 18px; transform: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                        <textarea id="notes" placeholder="Any special requirements or instructions..." style="height: 120px !important;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Actions -->
+                    <div class="btn-b2b-submit-container">
+                        <button type="submit" class="btn-b2b-submit">Submit Enquiry</button>
+                        <p class="b2b-disclaimer">
+                            By submitting, you agree to our <a href="#" target="_blank">Terms of Service</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges Section -->
+    <section class="section why-consult-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 4rem;">
+                <h2 style="font-size: 2.8rem; color: #1D1D1D;">Why Partner with NirogiTanman?</h2>
+                <p style="color: #666666;">We deliver gold-standard holistic care to institutions with validated certifications.</p>
+            </div>
+            
+            <div class="why-consult-grid">
+                <!-- Card 1 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>Expert Ayurvedic Professionals</h4>
+                    <p>Certified experts with deep Ayurvedic knowledge.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.833 21h8.334A2.83 2.83 0 0 0 19 18.167V5.833A2.83 2.83 0 0 0 16.167 3H7.833A2.83 2.83 0 0 0 5 5.833v12.334A2.83 2.83 0 0 0 7.833 21z"></path></svg>
+                    </div>
+                    <h4>Tailored Wellness Solutions</h4>
+                    <p>Customized programs for your team's unique needs.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v19M5 12h14M12 12m-9 0a9 9 0 1 0 18 0 9 9 0 1 0-18 0"></path></svg>
+                    </div>
+                    <h4>Safe, Natural & Holistic</h4>
+                    <p>100% natural approach for long-term well-being.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="why-consult-card">
+                    <div class="why-consult-card-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>Trusted by Leading Organizations</h4>
+                    <p>Delivering wellness across industries with care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <footer class="footer" id="footer-placeholder"></footer>
+
+    <!-- JavaScript File -->
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('b2b-booking-form');
+            const alertSuccess = document.getElementById('form-success-alert');
+
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Reset custom validations styles
+                    const inputs = form.querySelectorAll('input, select, textarea');
+                    inputs.forEach(input => {
+                        input.style.borderColor = '#E7E1D5';
+                    });
+
+                    let isValid = true;
+                    
+                    // Basic Check for all required fields
+                    inputs.forEach(input => {
+                        if (input.hasAttribute('required') && !input.value.trim()) {
+                            isValid = false;
+                            input.style.borderColor = '#D6A646'; // Highlight gold warning
+                        }
+                    });
+
+                    // Email Check
+                    const email = document.getElementById('contact-email');
+                    if (email && email.value) {
+                        const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailReg.test(email.value.trim())) {
+                            isValid = false;
+                            email.style.borderColor = '#D6A646';
+                        }
+                    }
+
+                    // Phone Check (Simple 10-digit regex)
+                    const phone = document.getElementById('contact-phone');
+                    if (phone && phone.value) {
+                        const phoneReg = /^[6-9]\d{9}$/;
+                        if (!phoneReg.test(phone.value.trim())) {
+                            isValid = false;
+                            phone.style.borderColor = '#D6A646';
+                        }
+                    }
+
+                    if (isValid) {
+                        // Show success alert
+                        alertSuccess.style.display = 'block';
+                        form.reset();
+                        window.scrollTo({
+                            top: alertSuccess.getBoundingClientRect().top + window.scrollY - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+

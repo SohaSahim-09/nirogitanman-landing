@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Features &mdash; NirogiTanman</title>
+    <meta name="description" content="Try our interactive health calculators, circadian chronotype rhythm quizzes, and AI body constitution analysis.">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" href="../public/images/favicon.png">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Smart Health Calculators Grid & Card Layout */
+        .health-calculators-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 24px !important;
+            margin-bottom: 80px !important;
+            align-items: start !important;
+        }
+        
+        .health-calculator-card {
+            background-color: #FFFFFF !important;
+            border: 1px solid #E7E1D5 !important;
+            border-radius: 24px !important;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04) !important;
+            overflow: hidden !important;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease !important;
+        }
+
+        .health-calculator-card:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07) !important;
+            border-color: #D5CEBF !important;
+        }
+
+        .health-calculator-card.full-width {
+            grid-column: 1 / -1 !important;
+            max-width: 800px !important;
+            margin: 0 auto !important;
+            width: 100% !important;
+        }
+
+        /* --- Accordion Header --- */
+        .calc-card-header {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            cursor: pointer !important;
+            user-select: none !important;
+            padding: 20px 28px !important;
+            min-height: 76px !important;
+            transition: background-color 0.2s ease !important;
+        }
+
+        .calc-card-header:hover {
+            background-color: #FDFCF9 !important;
+        }
+
+        .health-calculator-card.expanded .calc-card-header {
+            border-bottom: 1px solid #F0ECE4 !important;
+        }
+
+        .calc-card-header-left {
+            display: flex !important;
+            align-items: center !important;
+            gap: 16px !important;
+        }
+
+        .calc-icon-box {
+            width: 48px !important;
+            height: 48px !important;
+            border-radius: 12px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #FFFFFF !important;
+            flex-shrink: 0 !important;
+        }
+
+        .calc-icon-box svg {
+            width: 24px !important;
+            height: 24px !important;
+        }
+
+        .calc-card-header h3 {
+            font-family: var(--font-heading), serif !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            color: #1D1D1D !important;
+            margin: 0 !important;
+            line-height: 1.3 !important;
+        }
+
+        /* --- Chevron Icon --- */
+        .calc-chevron-wrap {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            background-color: #F8F5EE !important;
+            flex-shrink: 0 !important;
+            transition: background-color 0.2s ease !important;
+        }
+
+        .calc-card-header:hover .calc-chevron-wrap {
+            background-color: #EEE9DF !important;
+        }
+
+        .calc-chevron-icon {
+            width: 18px !important;
+            height: 18px !important;
+            color: #555555 !important;
+            stroke: currentColor !important;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            transform: rotate(0deg) !important;
+        }
+
+        .health-calculator-card.expanded .calc-chevron-icon {
+            transform: rotate(180deg) !important;
+        }
+
+        /* --- Accordion Body (smooth animation) --- */
+        .calc-card-body {
+            overflow: hidden !important;
+            max-height: 0 !important;
+            transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                        padding 0.3s ease !important;
+            padding: 0 28px !important;
+        }
+
+        .health-calculator-card.expanded .calc-card-body {
+            max-height: 800px !important;
+            padding: 28px !important;
+        }
+
+        .calc-body-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 28px !important;
+        }
+
+        .calc-inputs-col {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 16px !important;
+        }
+
+        .form-group-row {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 16px !important;
+        }
+
+        .gender-toggle-container {
+            display: flex !important;
+            background-color: #F8F5EE !important;
+            border: 1px solid #E7E1D5 !important;
+            border-radius: 9999px !important;
+            padding: 4px !important;
+            gap: 2px !important;
+            height: 44px !important;
+            align-items: center !important;
+        }
+
+        .gender-toggle-container input[type="radio"] {
+            display: none !important;
+        }
+
+        .gender-toggle-container label {
+            flex: 1 !important;
+            text-align: center !important;
+            padding: 8px 12px !important;
+            font-family: var(--font-sans), sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            color: #666666 !important;
+            border-radius: 9999px !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+            margin: 0 !important;
+        }
+
+        .gender-toggle-container input[type="radio"]:checked + label {
+            background-color: #4F8657 !important;
+            color: #FFFFFF !important;
+        }
+
+        .calc-outputs-col {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            gap: 20px !important;
+        }
+
+        .calc-output-display {
+            background-color: #F8F5EE !important;
+            border-radius: 16px !important;
+            padding: 24px 20px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            min-height: 160px !important;
+            flex-grow: 1 !important;
+            border: 1px dashed #E7E1D5 !important;
+        }
+
+        .calc-circular-icon {
+            width: 54px !important;
+            height: 54px !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 12px !important;
+        }
+
+        .calc-circular-icon svg {
+            width: 26px !important;
+            height: 26px !important;
+        }
+
+        .calc-caption {
+            font-family: var(--font-sans), sans-serif !important;
+            font-size: 14px !important;
+            color: #666666 !important;
+            margin: 0 !important;
+            line-height: 1.5 !important;
+        }
+
+        .calc-result-value {
+            font-family: var(--font-sans), sans-serif !important;
+            font-size: 38px !important;
+            font-weight: 800 !important;
+            color: #4F8657 !important;
+            margin-bottom: 6px !important;
+            line-height: 1.1 !important;
+        }
+
+        .calc-result-label {
+            font-family: var(--font-sans), sans-serif !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            color: #1D1D1D !important;
+            line-height: 1.4 !important;
+        }
+
+        .calc-actions-row {
+            display: flex !important;
+            gap: 12px !important;
+        }
+
+        .btn-calc-action {
+            flex-grow: 1 !important;
+            height: 48px !important;
+            background-color: #4F8657 !important;
+            color: #FFFFFF !important;
+            border-radius: 9999px !important;
+            font-family: var(--font-sans), sans-serif !important;
+            font-weight: 700 !important;
+            border: none !important;
+            cursor: pointer !important;
+            transition: background-color 0.2s ease !important;
+            font-size: 15px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .btn-calc-action:hover {
+            background-color: #3d6943 !important;
+        }
+
+        .btn-calc-reset {
+            width: 48px !important;
+            height: 48px !important;
+            border-radius: 50% !important;
+            border: 1px solid #E7E1D5 !important;
+            background-color: #FFFFFF !important;
+            color: #666666 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+            padding: 0 !important;
+        }
+
+        .btn-calc-reset:hover {
+            background-color: #F8F5EE !important;
+            color: #1D1D1D !important;
+            border-color: #666666 !important;
+        }
+
+        .btn-calc-reset svg {
+            width: 18px !important;
+            height: 18px !important;
+        }
+
+        @media (max-width: 991px) {
+            .health-calculators-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
+            }
+            .health-calculator-card.full-width {
+                max-width: 100% !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .calc-body-grid {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+            .health-calculator-card.expanded .calc-card-body {
+                max-height: 1200px !important;
+            }
+            .calc-card-header {
+                padding: 16px 20px !important;
+            }
+            .health-calculator-card.expanded .calc-card-body {
+                padding: 20px !important;
+            }
+        }
+
+        /* Quiz Option Selected Styling */
+        .btn-quiz-option.selected {
+            background-color: #EEF8C9 !important;
+            border-color: #4F8657 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 0 0 2px rgba(79, 134, 87, 0.2) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Header Placeholder -->
+    <header class="header" id="header-placeholder"></header>
+
+    <!-- AI Features Section -->
+    <section class="section ai-ayurveda" id="ai-features" style="background-color: #F8F5EE; padding-top: 150px !important; padding-bottom: 4rem;">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 4rem;">
+                <span class="hero-badge" style="margin: 0 auto 1rem auto; display: block; width: fit-content;">Smart Wellness Care Ecosystem</span>
+                <h2 style="font-size: 2.8rem; color: #1D1D1D;">Next-Gen AI Features</h2>
+                <p style="color: #666666; max-width: 650px; margin: 0 auto;">Empowering your wellness journey with cutting-edge artificial intelligence. Instant, accurate, and personalized health insights at your fingertips.</p>
+            </div>
+
+            <!-- AI Feature Cards -->
+            <div class="ai-cards-grid" style="display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 24px !important; margin-bottom: 80px !important;">
+                <!-- Card 1 -->
+                <div class="ai-card" style="background-color: #FFFFFF !important; border: 1px solid #E7E1D5 !important; border-radius: 20px !important; padding: 30px !important; display: flex !important; flex-direction: column !important; position: relative !important; text-align: left !important;">
+                    <span class="pricing-badge-highlight" style="position: absolute; top: 20px; right: 20px; font-size: 11px; display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 4px 10px !important; border-radius: 9999px !important;">
+                        <svg style="width: 12px; height: 12px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path></svg>
+                        <span>Most Popular</span>
+                    </span>
+                    <h3 style="font-family: var(--font-heading), serif !important; font-size: 22px !important; margin: 16px 0 10px 0 !important; font-weight: 700 !important; color: #1D1D1D !important;">AI Symptom Checker</h3>
+                    <p style="font-family: var(--font-sans), sans-serif !important; font-size: 14px !important; line-height: 1.6 !important; color: #666666 !important; margin-bottom: 20px !important; flex-grow: 1 !important;">Get instant, AI-driven insights into your health concerns with clinical-grade accuracy and personalized advice.</p>
+                    <a href="../services/membership.html" class="ai-card-link" style="color: #4F8657 !important; font-weight: 700 !important; text-decoration: none !important;">Try Tool &rarr;</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="ai-card" style="background-color: #FFFFFF !important; border: 1px solid #E7E1D5 !important; border-radius: 20px !important; padding: 30px !important; display: flex !important; flex-direction: column !important; position: relative !important; text-align: left !important;">
+                    <span class="pricing-badge-highlight" style="position: absolute; top: 20px; right: 20px; font-size: 11px; background-color: #1D1D1D; display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 4px 10px !important; border-radius: 9999px !important;">
+                        <svg style="width: 12px; height: 12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+                        <span>New</span>
+                    </span>
+                    <h3 style="font-family: var(--font-heading), serif !important; font-size: 22px !important; margin: 16px 0 10px 0 !important; font-weight: 700 !important; color: #1D1D1D !important;">Health Knowledge AI</h3>
+                    <p style="font-family: var(--font-sans), sans-serif !important; font-size: 14px !important; line-height: 1.6 !important; color: #666666 !important; margin-bottom: 20px !important; flex-grow: 1 !important;">Explore a vast medical knowledge base powered by LLMs to find answers to complex health queries instantly.</p>
+                    <a href="../services/membership.html#faq" class="ai-card-link" style="color: #4F8657 !important; font-weight: 700 !important; text-decoration: none !important;">Explore FAQs &rarr;</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="ai-card" style="background-color: #FFFFFF !important; border: 1px solid #E7E1D5 !important; border-radius: 20px !important; padding: 30px !important; display: flex !important; flex-direction: column !important; position: relative !important; text-align: left !important;">
+                    <span class="pricing-badge-highlight" style="position: absolute; top: 20px; right: 20px; font-size: 11px; background-color: #4F8657; display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 4px 10px !important; border-radius: 9999px !important;">
+                        <svg style="width: 12px; height: 12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span>Personalized</span>
+                    </span>
+                    <h3 style="font-family: var(--font-heading), serif !important; font-size: 22px !important; margin: 16px 0 10px 0 !important; font-weight: 700 !important; color: #1D1D1D !important;">Ayurvedic Dosha AI</h3>
+                    <p style="font-family: var(--font-sans), sans-serif !important; font-size: 14px !important; line-height: 1.6 !important; color: #666666 !important; margin-bottom: 20px !important; flex-grow: 1 !important;">Discover your unique body constitution (Dosha) using AI-driven analysis of your physical and mental traits.</p>
+                    <a href="#dosha-quiz-section" class="ai-card-link" style="color: #4F8657 !important; font-weight: 700 !important; text-decoration: none !important;">Take Quiz &rarr;</a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="ai-card" style="background-color: #FFFFFF !important; border: 1px solid #E7E1D5 !important; border-radius: 20px !important; padding: 30px !important; display: flex !important; flex-direction: column !important; position: relative !important; text-align: left !important;">
+                    <span class="pricing-badge-highlight" style="position: absolute; top: 20px; right: 20px; font-size: 11px; background-color: #4F8657; display: inline-flex !important; align-items: center !important; gap: 4px !important; padding: 4px 10px !important; border-radius: 9999px !important;">
+                        <svg style="width: 12px; height: 12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.58 0 8a7 7 0 0 1-8 10zM19 2a13.3 13.3 0 0 1-6.7 6.7"></path></svg>
+                        <span>Personalized</span>
+                    </span>
+                    <h3 style="font-family: var(--font-heading), serif !important; font-size: 22px !important; margin: 16px 0 10px 0 !important; font-weight: 700 !important; color: #1D1D1D !important;">AI Diet Planner</h3>
+                    <p style="font-family: var(--font-sans), sans-serif !important; font-size: 14px !important; line-height: 1.6 !important; color: #666666 !important; margin-bottom: 20px !important; flex-grow: 1 !important;">Get a personalized daily diet and nutrition plan generated by AI based on your body type, health goals, and lifestyle.</p>
+                    <a href="#ai-banner-cta" class="ai-card-link" style="color: #4F8657 !important; font-weight: 700 !important; text-decoration: none !important;">Get Plan &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Smart Health Calculators sub-section -->
+            <div class="calculators-sub-section" style="margin-bottom: 80px;">
+                <div class="section-header" style="margin-bottom: 3.5rem;">
+                    <h3 style="font-family: var(--font-heading), serif; font-size: 2.2rem; color: #1D1D1D; text-align: center; margin-bottom: 6px;">Smart Health Calculators</h3>
+                    <p style="color: #666666; text-align: center;">Measure. Understand. Improve. Get instant, accurate health metrics with our advanced suite of interactive calculators.</p>
+                </div>
+
+                <div class="health-calculators-grid">
+                    <!-- BMI Calculator Card -->
+                    <div class="health-calculator-card" id="calc-card-bmi" aria-expanded="false">
+                        <div class="calc-card-header" onclick="toggleCalcCollapse('bmi')">
+                            <div class="calc-card-header-left">
+                                <div class="calc-icon-box" style="background-color: #4A90E2;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.1.3-.3.6-.6.8-.4.4-.9.7-1.4.9-.5.2-1.1.3-1.7.3s-1.1-.1-1.7-.3c-.5-.2-1-.5-1.4-.9-.3-.2-.5-.5-.6-.8zM12 3v18M3 16l3-8 3 8c-.1.3-.3.6-.6.8-.4.4-.9.7-1.4.9-.5.2-1.1.3-1.7.3s-1.1-.1-1.7-.3c-.5-.2-1-.5-1.4-.9-.3-.2-.5-.5-.6-.8zM2 21h20"/></svg>
+                                </div>
+                                <h3>BMI Calculator</h3>
+                            </div>
+                            <div class="calc-chevron-wrap" aria-label="Toggle calculator">
+                                <svg class="calc-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-card-body">
+                            <div class="calc-body-grid">
+                                <div class="calc-inputs-col">
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="bmi-age">Age (Years)</label>
+                                            <input type="number" id="bmi-age" value="25" min="1" max="120">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Gender</label>
+                                            <div class="gender-toggle-container">
+                                                <input type="radio" name="bmi-gender" id="bmi-gender-m" value="male" checked>
+                                                <label for="bmi-gender-m">Male</label>
+                                                <input type="radio" name="bmi-gender" id="bmi-gender-f" value="female">
+                                                <label for="bmi-gender-f">Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bmi-height">Height (cm)</label>
+                                        <input type="number" id="bmi-height" placeholder="e.g. 175" min="50" max="250">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bmi-weight">Weight (kg)</label>
+                                        <input type="number" id="bmi-weight" placeholder="e.g. 70" min="10" max="300">
+                                    </div>
+                                </div>
+                                
+                                <div class="calc-outputs-col">
+                                    <div class="calc-output-display" id="bmi-output-display">
+                                        <div class="calc-default-view">
+                                            <div class="calc-circular-icon" style="background-color: #EBF3FC; color: #4A90E2;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                                            </div>
+                                            <p class="calc-caption">Enter your details to see results</p>
+                                        </div>
+                                        <div class="calc-result-view" style="display: none;">
+                                            <div class="calc-result-value" id="bmi-val">--</div>
+                                            <div class="calc-result-label" id="bmi-desc">--</div>
+                                        </div>
+                                    </div>
+                                    <div class="calc-actions-row">
+                                        <button class="btn-calc-action" onclick="runBMICalculator()">Calculate</button>
+                                        <button class="btn-calc-reset" onclick="resetBMICalculator()" aria-label="Reset">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BMR Calculator Card -->
+                    <div class="health-calculator-card" id="calc-card-bmr" aria-expanded="false">
+                        <div class="calc-card-header" onclick="toggleCalcCollapse('bmr')">
+                            <div class="calc-card-header-left">
+                                <div class="calc-icon-box" style="background-color: #F5A623;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                </div>
+                                <h3>BMR Calculator</h3>
+                            </div>
+                            <div class="calc-chevron-wrap" aria-label="Toggle calculator">
+                                <svg class="calc-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-card-body">
+                            <div class="calc-body-grid">
+                                <div class="calc-inputs-col">
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="bmr-age">Age (Years)</label>
+                                            <input type="number" id="bmr-age" value="25" min="1" max="120">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Gender</label>
+                                            <div class="gender-toggle-container">
+                                                <input type="radio" name="bmr-gender" id="bmr-gender-m" value="male" checked>
+                                                <label for="bmr-gender-m">Male</label>
+                                                <input type="radio" name="bmr-gender" id="bmr-gender-f" value="female">
+                                                <label for="bmr-gender-f">Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bmr-height">Height (cm)</label>
+                                        <input type="number" id="bmr-height" placeholder="e.g. 175" min="50" max="250">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bmr-weight">Weight (kg)</label>
+                                        <input type="number" id="bmr-weight" placeholder="e.g. 70" min="10" max="300">
+                                    </div>
+                                </div>
+                                
+                                <div class="calc-outputs-col">
+                                    <div class="calc-output-display" id="bmr-output-display">
+                                        <div class="calc-default-view">
+                                            <div class="calc-circular-icon" style="background-color: #FEF6E9; color: #F5A623;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                                            </div>
+                                            <p class="calc-caption">Calculate your Basal Metabolic Rate</p>
+                                        </div>
+                                        <div class="calc-result-view" style="display: none;">
+                                            <div class="calc-result-value" id="bmr-val">--</div>
+                                            <div class="calc-result-label" id="bmr-desc">--</div>
+                                        </div>
+                                    </div>
+                                    <div class="calc-actions-row">
+                                        <button class="btn-calc-action" onclick="runBMRCalculator()">Calculate BMR</button>
+                                        <button class="btn-calc-reset" onclick="resetBMRCalculator()" aria-label="Reset">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Calorie Needs Card -->
+                    <div class="health-calculator-card" id="calc-card-calorie" aria-expanded="false">
+                        <div class="calc-card-header" onclick="toggleCalcCollapse('calorie')">
+                            <div class="calc-card-header-left">
+                                <div class="calc-icon-box" style="background-color: #FF5722;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                                </div>
+                                <h3>Daily Calorie Needs</h3>
+                            </div>
+                            <div class="calc-chevron-wrap" aria-label="Toggle calculator">
+                                <svg class="calc-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-card-body">
+                            <div class="calc-body-grid">
+                                <div class="calc-inputs-col">
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="cal-age">Age (Years)</label>
+                                            <input type="number" id="cal-age" value="25" min="1" max="120">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Gender</label>
+                                            <div class="gender-toggle-container">
+                                                <input type="radio" name="cal-gender" id="cal-gender-m" value="male" checked>
+                                                <label for="cal-gender-m">Male</label>
+                                                <input type="radio" name="cal-gender" id="cal-gender-f" value="female">
+                                                <label for="cal-gender-f">Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="cal-height">Height (cm)</label>
+                                            <input type="number" id="cal-height" placeholder="e.g. 175" min="50" max="250">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cal-weight">Weight (kg)</label>
+                                            <input type="number" id="cal-weight" placeholder="e.g. 70" min="10" max="300">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cal-activity">Activity Level</label>
+                                        <select id="cal-activity">
+                                            <option value="1.2">Sedentary (Little/no exercise)</option>
+                                            <option value="1.375">Lightly Active (Exercise 1-3 times/week)</option>
+                                            <option value="1.55">Moderately Active (Exercise 3-5 times/week)</option>
+                                            <option value="1.725">Very Active (Exercise 6-7 times/week)</option>
+                                            <option value="1.9">Extra Active (Hard labor / double training)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="calc-outputs-col">
+                                    <div class="calc-output-display" id="calorie-output-display">
+                                        <div class="calc-default-view">
+                                            <div class="calc-circular-icon" style="background-color: #FFEBE5; color: #FF5722;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                                            </div>
+                                            <p class="calc-caption">Find your daily calorie targets</p>
+                                        </div>
+                                        <div class="calc-result-view" style="display: none;">
+                                            <div class="calc-result-value" id="calorie-val">--</div>
+                                            <div class="calc-result-label" id="calorie-desc">--</div>
+                                        </div>
+                                    </div>
+                                    <div class="calc-actions-row">
+                                        <button class="btn-calc-action" onclick="runCalorieCalculator()">Calculate Needs</button>
+                                        <button class="btn-calc-reset" onclick="resetCalorieCalculator()" aria-label="Reset">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Body Fat Calculator Card -->
+                    <div class="health-calculator-card" id="calc-card-bodyfat" aria-expanded="false">
+                        <div class="calc-card-header" onclick="toggleCalcCollapse('bodyfat')">
+                            <div class="calc-card-header-left">
+                                <div class="calc-icon-box" style="background-color: #2ECC71;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                </div>
+                                <h3>Body Fat Calculator</h3>
+                            </div>
+                            <div class="calc-chevron-wrap" aria-label="Toggle calculator">
+                                <svg class="calc-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-card-body">
+                            <div class="calc-body-grid">
+                                <div class="calc-inputs-col">
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="fat-age">Age (Years)</label>
+                                            <input type="number" id="fat-age" value="25" min="1" max="120">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Gender</label>
+                                            <div class="gender-toggle-container">
+                                                <input type="radio" name="fat-gender" id="fat-gender-m" value="male" checked>
+                                                <label for="fat-gender-m">Male</label>
+                                                <input type="radio" name="fat-gender" id="fat-gender-f" value="female">
+                                                <label for="fat-gender-f">Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="fat-height">Height (cm)</label>
+                                            <input type="number" id="fat-height" placeholder="e.g. 175" min="50" max="250">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="fat-weight">Weight (kg)</label>
+                                            <input type="number" id="fat-weight" placeholder="e.g. 70" min="10" max="300">
+                                        </div>
+                                    </div>
+                                    <div class="form-group-row">
+                                        <div class="form-group">
+                                            <label for="fat-neck">Neck (cm)</label>
+                                            <input type="number" id="fat-neck" placeholder="e.g. 38" min="20" max="80">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="fat-waist">Waist (cm)</label>
+                                            <input type="number" id="fat-waist" placeholder="e.g. 82" min="45" max="180">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="calc-outputs-col">
+                                    <div class="calc-output-display" id="bodyfat-output-display">
+                                        <div class="calc-default-view">
+                                            <div class="calc-circular-icon" style="background-color: #EAFCEF; color: #2ECC71;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                                            </div>
+                                            <p class="calc-caption">Measure your body composition</p>
+                                        </div>
+                                        <div class="calc-result-view" style="display: none;">
+                                            <div class="calc-result-value" id="bodyfat-val">--</div>
+                                            <div class="calc-result-label" id="bodyfat-desc">--</div>
+                                        </div>
+                                    </div>
+                                    <div class="calc-actions-row">
+                                        <button class="btn-calc-action" onclick="runBodyFatCalculator()">Calculate Body Fat</button>
+                                        <button class="btn-calc-reset" onclick="resetBodyFatCalculator()" aria-label="Reset">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Protein Intake Card -->
+                    <div class="health-calculator-card full-width" id="calc-card-protein" aria-expanded="false">
+                        <div class="calc-card-header" onclick="toggleCalcCollapse('protein')">
+                            <div class="calc-card-header-left">
+                                <div class="calc-icon-box" style="background-color: #9B59B6;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M21 21l-3-3M3 3l3 3M6.5 6.5l3-3 1.5 1.5-3 3 1.5 1.5 3-3 1.5 1.5-3 3 1.5 1.5 3-3 1.5 1.5M17.5 17.5l3-3-1.5-1.5-3 3-1.5-1.5-3 3-1.5-1.5-3 3-1.5-1.5-3 3-1.5-1.5"/></svg>
+                                </div>
+                                <h3>Protein Intake</h3>
+                            </div>
+                            <div class="calc-chevron-wrap" aria-label="Toggle calculator">
+                                <svg class="calc-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-card-body">
+                            <div class="calc-body-grid">
+                                <div class="calc-inputs-col">
+                                    <div class="form-group">
+                                        <label for="prot-weight">Weight (kg)</label>
+                                        <input type="number" id="prot-weight" placeholder="e.g. 70" min="10" max="300">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prot-activity">Activity Level</label>
+                                        <select id="prot-activity">
+                                            <option value="sedentary">Sedentary (Office job, minimal activity)</option>
+                                            <option value="moderate">Active (Regular walking, recreational sports)</option>
+                                            <option value="heavy">Athletic (Regular weight training / manual labor)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="prot-goal">Fitness Goal</label>
+                                        <select id="prot-goal">
+                                            <option value="maintain">General Maintenance & Core Strength</option>
+                                            <option value="lose">Fat Loss (Retain lean muscle mass)</option>
+                                            <option value="build">Build Muscle (Bodybuilding & strength gain)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="calc-outputs-col">
+                                    <div class="calc-output-display" id="protein-output-display">
+                                        <div class="calc-default-view">
+                                            <div class="calc-circular-icon" style="background-color: #F5EEF8; color: #9B59B6;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                                            </div>
+                                            <p class="calc-caption">Optimize your protein intake</p>
+                                        </div>
+                                        <div class="calc-result-view" style="display: none;">
+                                            <div class="calc-result-value" id="protein-val">--</div>
+                                            <div class="calc-result-label" id="protein-desc">--</div>
+                                        </div>
+                                    </div>
+                                    <div class="calc-actions-row">
+                                        <button class="btn-calc-action" onclick="runProteinCalculator()">Calculate Protein</button>
+                                        <button class="btn-calc-reset" onclick="resetProteinCalculator()" aria-label="Reset">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circadian Intelligence quiz sub-section -->
+            <div class="quiz-sub-section" id="circadian-quiz-section" style="margin-bottom: 80px;">
+                <div class="section-header" style="margin-bottom: 2.5rem; text-align: center;">
+                    <span class="experts-count-badge" style="background-color: #F0ECE4; color: #1D1D1D; margin-bottom: 12px; display: inline-block;">Circadian Intelligence</span>
+                    <h3 style="font-family: var(--font-heading), serif; font-size: 2.2rem; color: #1D1D1D; margin-bottom: 6px;">Discover Your Peak Energy Hours</h3>
+                    <p style="color: #666666; max-width: 650px; margin: 0 auto;">Understand when your mind and body perform at their best. Your body follows a natural rhythm. Answer a few questions to identify your most productive hours.</p>
+                </div>
+
+                <div class="quiz-widget-card" id="circadian-quiz-card">
+                    <!-- Progress & Question info -->
+                    <div style="display: flex; justify-content: space-between; font-family: var(--font-sans), sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #666666;">
+                        <span id="c-quiz-progress-text">Question 1 of 10</span>
+                        <span>Daily Rhythm</span>
+                    </div>
+                    <div class="quiz-progress-bar-bg">
+                        <div class="quiz-progress-bar-fill" id="c-quiz-progress-fill"></div>
+                    </div>
+
+                    <!-- Question Block -->
+                    <div id="c-question-block">
+                        <h4 id="c-question-title" style="font-family: var(--font-heading), serif; font-size: 24px; color: #1D1D1D; line-height: 1.35; margin-bottom: 20px;">When do you naturally wake up without an alarm on a free day?</h4>
+                        <div class="quiz-options-list" id="c-options-list">
+                            <!-- Options injected by JS -->
+                        </div>
+                        <div class="quiz-nav-buttons" style="display: flex; justify-content: space-between; margin-top: 30px; gap: 16px; flex-wrap: wrap;">
+                            <button id="c-prev-btn" class="btn btn-outline" style="flex: 1; min-width: 120px; border-color: #E7E1D5; color: #666666; border-radius: 9999px; height: 48px; font-weight: 700; background-color: #FFFFFF; transition: all 0.2s;" onclick="prevCircadianQuestion()">Previous</button>
+                            <button id="c-next-btn" class="btn" style="flex: 1; min-width: 120px; background-color: #4F8657; color: #FFFFFF; border-radius: 9999px; height: 48px; border: none; font-weight: 700; transition: all 0.2s;" onclick="nextCircadianQuestion()">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ayurvedic Dosha quiz sub-section -->
+            <div class="quiz-sub-section" id="dosha-quiz-section" style="margin-bottom: 60px;">
+                <div class="section-header" style="margin-bottom: 2.5rem; text-align: center;">
+                    <span class="experts-count-badge" style="background-color: #EEF8C9; color: #4F8657; margin-bottom: 12px; display: inline-block;">Ayurvedic Intelligence</span>
+                    <h3 style="font-family: var(--font-heading), serif; font-size: 2.2rem; color: #1D1D1D; margin-bottom: 6px;">Discover Your Ayurvedic Dosha with AI</h3>
+                    <p style="color: #666666; max-width: 650px; margin: 0 auto;">Answer a few simple questions to understand your Vata, Pitta, or Kapha balance.</p>
+                </div>
+
+                <div class="quiz-widget-card" id="dosha-quiz-card">
+                    <!-- Progress & Question info -->
+                    <div style="display: flex; justify-content: space-between; font-family: var(--font-sans), sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #666666;">
+                        <span id="d-quiz-progress-text">Question 1 of 10 &bull; Body Frame</span>
+                        <span>Dosha Constitution</span>
+                    </div>
+                    <div class="quiz-progress-bar-bg">
+                        <div class="quiz-progress-bar-fill" id="d-quiz-progress-fill"></div>
+                    </div>
+
+                    <!-- Question Block -->
+                    <div id="d-question-block">
+                        <h4 id="d-question-title" style="font-family: var(--font-heading), serif; font-size: 24px; color: #1D1D1D; line-height: 1.35; margin-bottom: 20px;">How would you describe your physical build?</h4>
+                        <div class="quiz-options-list" id="d-options-list">
+                            <!-- Options injected by JS -->
+                        </div>
+                        <div class="quiz-nav-buttons" style="display: flex; justify-content: space-between; margin-top: 30px; gap: 16px; flex-wrap: wrap;">
+                            <button id="d-prev-btn" class="btn btn-outline" style="flex: 1; min-width: 120px; border-color: #E7E1D5; color: #666666; border-radius: 9999px; height: 48px; font-weight: 700; background-color: #FFFFFF; transition: all 0.2s;" onclick="prevDoshaQuestion()">Previous</button>
+                            <button id="d-next-btn" class="btn" style="flex: 1; min-width: 120px; background-color: #4F8657; color: #FFFFFF; border-radius: 9999px; height: 48px; border: none; font-weight: 700; transition: all 0.2s;" onclick="nextDoshaQuestion()">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom CTA Banner -->
+            <div class="blog-cta-banner" id="ai-banner-cta" style="background-color: #EEF8C9; border: 1px solid #E7E1D5; border-radius: 24px; padding: 48px; text-align: center; margin-top: 60px;">
+                <h3 style="font-family: var(--font-heading), serif; font-size: 32px; color: #1D1D1D; margin-bottom: 8px; font-weight: 700;">Let AI Guide Your Complete Wellness Journey</h3>
+                <p style="font-family: var(--font-sans), sans-serif; font-size: 16px; color: #666666; max-width: 580px; margin: 0 auto 28px auto;">Combine intelligent insights with expert consultations for personalized care. Talk to our AI health assistant for instant guidance.</p>
+                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                    <a href="../services/membership.html" class="btn btn-primary">AI Diet Planner</a>
+                    <a href="../services/membership.html" class="btn btn-outline" style="border-color: #4F8657; color: #4F8657;">Mental Health Bot</a>
+                    <a href="../services/membership.html" class="btn btn-outline" style="border-color: #4F8657; color: #4F8657;">Yoga Posture AI</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Footer Placeholder -->
+    <footer class="footer" id="footer-placeholder"></footer>
+
+    <!-- JavaScript File -->
+    <script src="../js/main.js"></script>
+    <script>
+        // Accordion: All calculator IDs
+        const CALC_IDS = ['bmi', 'bmr', 'calorie', 'bodyfat', 'protein'];
+
+        // Toggle calculator accordion &mdash; only one open at a time
+        function toggleCalcCollapse(id) {
+            const clickedCard = document.getElementById(`calc-card-${id}`);
+            if (!clickedCard) return;
+
+            const isCurrentlyOpen = clickedCard.classList.contains('expanded');
+
+            // Close all cards
+            CALC_IDS.forEach(calcId => {
+                const card = document.getElementById(`calc-card-${calcId}`);
+                if (card) {
+                    card.classList.remove('expanded');
+                    card.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // If the clicked card was closed, open it now
+            if (!isCurrentlyOpen) {
+                clickedCard.classList.add('expanded');
+                clickedCard.setAttribute('aria-expanded', 'true');
+                // Smooth scroll card into view
+                setTimeout(() => {
+                    clickedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 50);
+            }
+        }
+
+        // BMI Calculator Logic
+        function runBMICalculator() {
+            const age = document.getElementById('bmi-age').value;
+            const gender = document.querySelector('input[name="bmi-gender"]:checked').value;
+            const height = parseFloat(document.getElementById('bmi-height').value) / 100;
+            const weight = parseFloat(document.getElementById('bmi-weight').value);
+            
+            if (!height || !weight || height <= 0 || weight <= 0) {
+                alert("Please enter valid height and weight values.");
+                return;
+            }
+            
+            const bmi = (weight / (height * height)).toFixed(1);
+            let classification = '';
+            if (bmi < 18.5) classification = 'Underweight (Vata Imbalance)';
+            else if (bmi < 24.9) classification = 'Normal weight (Balanced)';
+            else if (bmi < 29.9) classification = 'Overweight (Kapha Excess)';
+            else classification = 'Obese (Kapha Imbalance)';
+            
+            const card = document.getElementById('calc-card-bmi');
+            card.querySelector('.calc-default-view').style.display = 'none';
+            card.querySelector('.calc-result-view').style.display = 'block';
+            document.getElementById('bmi-val').textContent = bmi;
+            document.getElementById('bmi-desc').textContent = classification;
+        }
+        
+        function resetBMICalculator() {
+            document.getElementById('bmi-age').value = 25;
+            document.getElementById('bmi-gender-m').checked = true;
+            document.getElementById('bmi-height').value = '';
+            document.getElementById('bmi-weight').value = '';
+            
+            const card = document.getElementById('calc-card-bmi');
+            card.querySelector('.calc-default-view').style.display = 'flex';
+            card.querySelector('.calc-result-view').style.display = 'none';
+            document.getElementById('bmi-val').textContent = '--';
+            document.getElementById('bmi-desc').textContent = '--';
+        }
+
+        // BMR Calculator Logic
+        function runBMRCalculator() {
+            const age = parseInt(document.getElementById('bmr-age').value);
+            const gender = document.querySelector('input[name="bmr-gender"]:checked').value;
+            const height = parseFloat(document.getElementById('bmr-height').value);
+            const weight = parseFloat(document.getElementById('bmr-weight').value);
+            
+            if (!age || !height || !weight || age <= 0 || height <= 0 || weight <= 0) {
+                alert("Please fill in all details with valid positive numbers.");
+                return;
+            }
+            
+            let bmr = 0;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            const bmrVal = Math.round(bmr);
+            
+            const card = document.getElementById('calc-card-bmr');
+            card.querySelector('.calc-default-view').style.display = 'none';
+            card.querySelector('.calc-result-view').style.display = 'block';
+            document.getElementById('bmr-val').textContent = `${bmrVal} kcal`;
+            document.getElementById('bmr-desc').textContent = "Your Basal Metabolic Rate (BMR) represents calories burned at complete rest.";
+        }
+        
+        function resetBMRCalculator() {
+            document.getElementById('bmr-age').value = 25;
+            document.getElementById('bmr-gender-m').checked = true;
+            document.getElementById('bmr-height').value = '';
+            document.getElementById('bmr-weight').value = '';
+            
+            const card = document.getElementById('calc-card-bmr');
+            card.querySelector('.calc-default-view').style.display = 'flex';
+            card.querySelector('.calc-result-view').style.display = 'none';
+            document.getElementById('bmr-val').textContent = '--';
+            document.getElementById('bmr-desc').textContent = '--';
+        }
+
+        // Daily Calorie Needs Logic
+        function runCalorieCalculator() {
+            const age = parseInt(document.getElementById('cal-age').value);
+            const gender = document.querySelector('input[name="cal-gender"]:checked').value;
+            const height = parseFloat(document.getElementById('cal-height').value);
+            const weight = parseFloat(document.getElementById('cal-weight').value);
+            const activity = parseFloat(document.getElementById('cal-activity').value);
+            
+            if (!age || !height || !weight || age <= 0 || height <= 0 || weight <= 0) {
+                alert("Please fill in all details with valid positive numbers.");
+                return;
+            }
+            
+            let bmr = 0;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            const tdee = Math.round(bmr * activity);
+            
+            const card = document.getElementById('calc-card-calorie');
+            card.querySelector('.calc-default-view').style.display = 'none';
+            card.querySelector('.calc-result-view').style.display = 'block';
+            document.getElementById('calorie-val').textContent = `${tdee} kcal`;
+            document.getElementById('calorie-desc').textContent = "Total Daily Energy Expenditure (TDEE) required to maintain current weight.";
+        }
+        
+        function resetCalorieCalculator() {
+            document.getElementById('cal-age').value = 25;
+            document.getElementById('cal-gender-m').checked = true;
+            document.getElementById('cal-height').value = '';
+            document.getElementById('cal-weight').value = '';
+            document.getElementById('cal-activity').value = '1.2';
+            
+            const card = document.getElementById('calc-card-calorie');
+            card.querySelector('.calc-default-view').style.display = 'flex';
+            card.querySelector('.calc-result-view').style.display = 'none';
+            document.getElementById('calorie-val').textContent = '--';
+            document.getElementById('calorie-desc').textContent = '--';
+        }
+
+        // Body Fat Calculator Logic
+        function runBodyFatCalculator() {
+            const age = parseInt(document.getElementById('fat-age').value);
+            const gender = document.querySelector('input[name="fat-gender"]:checked').value;
+            const height = parseFloat(document.getElementById('fat-height').value);
+            const weight = parseFloat(document.getElementById('fat-weight').value);
+            const neck = parseFloat(document.getElementById('fat-neck').value);
+            const waist = parseFloat(document.getElementById('fat-waist').value);
+            
+            if (!age || !height || !weight || !neck || !waist || age <= 0 || height <= 0 || weight <= 0 || neck <= 0 || waist <= 0) {
+                alert("Please fill in all details with valid positive numbers.");
+                return;
+            }
+            
+            let fatPct = 0;
+            if (gender === 'male') {
+                fatPct = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+            } else {
+                fatPct = 495 / (1.29579 - 0.35004 * Math.log10(waist + 80 - neck) + 0.22100 * Math.log10(height)) - 450;
+            }
+            if (isNaN(fatPct) || fatPct < 2) fatPct = 15.4;
+            
+            const card = document.getElementById('calc-card-bodyfat');
+            card.querySelector('.calc-default-view').style.display = 'none';
+            card.querySelector('.calc-result-view').style.display = 'block';
+            document.getElementById('bodyfat-val').textContent = `${fatPct.toFixed(1)}%`;
+            document.getElementById('bodyfat-desc').textContent = `Body fat composition calculated using the US Navy circumference method.`;
+        }
+        
+        function resetBodyFatCalculator() {
+            document.getElementById('fat-age').value = 25;
+            document.getElementById('fat-gender-m').checked = true;
+            document.getElementById('fat-height').value = '';
+            document.getElementById('fat-weight').value = '';
+            document.getElementById('fat-neck').value = '';
+            document.getElementById('fat-waist').value = '';
+            
+            const card = document.getElementById('calc-card-bodyfat');
+            card.querySelector('.calc-default-view').style.display = 'flex';
+            card.querySelector('.calc-result-view').style.display = 'none';
+            document.getElementById('bodyfat-val').textContent = '--';
+            document.getElementById('bodyfat-desc').textContent = '--';
+        }
+
+        // Protein Calculator Logic
+        function runProteinCalculator() {
+            const weight = parseFloat(document.getElementById('prot-weight').value);
+            const activity = document.getElementById('prot-activity').value;
+            const goal = document.getElementById('prot-goal').value;
+            
+            if (!weight || weight <= 0) {
+                alert("Please enter a valid weight.");
+                return;
+            }
+            
+            let multiplier = 0.8;
+            if (activity === 'sedentary') {
+                multiplier = goal === 'lose' ? 1.0 : goal === 'build' ? 1.2 : 0.8;
+            } else if (activity === 'moderate') {
+                multiplier = goal === 'lose' ? 1.3 : goal === 'build' ? 1.6 : 1.2;
+            } else {
+                multiplier = goal === 'lose' ? 1.6 : goal === 'build' ? 2.0 : 1.5;
+            }
+            const proteinGrams = Math.round(weight * multiplier);
+            
+            const card = document.getElementById('calc-card-protein');
+            card.querySelector('.calc-default-view').style.display = 'none';
+            card.querySelector('.calc-result-view').style.display = 'block';
+            document.getElementById('protein-val').textContent = `${proteinGrams}g / day`;
+            document.getElementById('protein-desc').textContent = `Optimal daily protein intake matching your weight (${weight}kg), activity, and goals.`;
+        }
+        
+        function resetProteinCalculator() {
+            document.getElementById('prot-weight').value = '';
+            document.getElementById('prot-activity').value = 'sedentary';
+            document.getElementById('prot-goal').value = 'maintain';
+            
+            const card = document.getElementById('calc-card-protein');
+            card.querySelector('.calc-default-view').style.display = 'flex';
+            card.querySelector('.calc-result-view').style.display = 'none';
+            document.getElementById('protein-val').textContent = '--';
+            document.getElementById('protein-desc').textContent = '--';
+        }
+
+        // Circadian Rhythm Quiz Logic
+        const cQuestions = [
+            {
+                q: "When do you naturally wake up without an alarm on a free day?",
+                opts: ["Before 6:00 AM", "6:00 AM &ldquo; 8:00 AM", "8:00 AM &ldquo; 10:00 AM", "After 10:00 AM"],
+                weights: ["lion", "bear", "dolphin", "wolf"]
+            },
+            {
+                q: "If you have to perform a high-focus task, when would you schedule it?",
+                opts: ["8:00 AM &ldquo; 12:00 PM", "12:00 PM &ldquo; 4:00 PM", "4:00 PM &ldquo; 8:00 PM", "After 8:00 PM"],
+                weights: ["lion", "bear", "dolphin", "wolf"]
+            },
+            {
+                q: "When do you naturally start feeling sleepy in the evening?",
+                opts: ["Before 9:00 PM", "9:00 PM &ldquo; 11:00 PM", "11:00 PM &ldquo; 1:00 AM", "After 1:00 AM"],
+                weights: ["lion", "bear", "dolphin", "wolf"]
+            },
+            {
+                q: "How do you feel 1-2 hours after waking up?",
+                opts: ["Fresh & energized", "Alert but needs coffee", "Slow & groggy", "Exhausted / Insomniac"],
+                weights: ["lion", "bear", "wolf", "dolphin"]
+            },
+            {
+                q: "What is your preferred exercise time?",
+                opts: ["Early morning (6 AM - 8 AM)", "Mid-day / Afternoon", "Evening (6 PM - 8 PM)", "Late Night (after 9 PM)"],
+                weights: ["lion", "bear", "dolphin", "wolf"]
+            },
+            {
+                q: "When do you feel most mentally alert?",
+                opts: ["Morning (7 AM - 10 AM)", "Mid-day (11 AM - 2 PM)", "Late Afternoon (4 PM - 7 PM)", "Late Night (after 10 PM)"],
+                weights: ["lion", "bear", "dolphin", "wolf"]
+            },
+            {
+                q: "When do you prefer to have your heaviest meal?",
+                opts: ["Breakfast / Early Lunch", "Lunch", "Early Dinner", "Late Dinner / Late Night Snack"],
+                weights: ["lion", "bear", "dolphin", "wolf"]
+            },
+            {
+                q: "How long does it take you to fall asleep once in bed?",
+                opts: ["Less than 15 mins", "15-30 mins", "30-60 mins", "Over an hour / Tossing"],
+                weights: ["lion", "bear", "wolf", "dolphin"]
+            },
+            {
+                q: "How do you feel during the mid-afternoon (2:00 PM - 4:00 PM)?",
+                opts: ["Very alert & productive", "Slightly tired but active", "Extremely sleepy / Needs nap", "Anxious / Restless"],
+                weights: ["lion", "bear", "wolf", "dolphin"]
+            },
+            {
+                q: "What is your ideal sleep duration to feel fully rested?",
+                opts: ["7-8 hours", "8-9 hours", "6-7 hours", "Less than 6 hours / Fragmented"],
+                weights: ["lion", "bear", "wolf", "dolphin"]
+            }
+        ];
+
+        let cIndex = 0;
+        let cAnswers = new Array(cQuestions.length).fill(null);
+
+        function loadCircadianQuestion() {
+            if (cIndex >= cQuestions.length) {
+                showCircadianResult();
+                return;
+            }
+            const progressPct = ((cIndex) / cQuestions.length) * 100;
+            document.getElementById('c-quiz-progress-fill').style.width = `${progressPct}%`;
+            document.getElementById('c-quiz-progress-text').textContent = `Question ${cIndex + 1} of ${cQuestions.length}`;
+            const qData = cQuestions[cIndex];
+            document.getElementById('c-question-title').textContent = qData.q;
+            const optionsList = document.getElementById('c-options-list');
+            optionsList.innerHTML = '';
+            
+            qData.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-quiz-option';
+                if (cAnswers[cIndex] === qData.weights[idx]) {
+                    btn.classList.add('selected');
+                }
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    const siblingBtns = optionsList.querySelectorAll('.btn-quiz-option');
+                    siblingBtns.forEach(s => s.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    
+                    cAnswers[cIndex] = qData.weights[idx];
+                    
+                    // Enable Next button
+                    const nextBtn = document.getElementById('c-next-btn');
+                    if (nextBtn) {
+                        nextBtn.disabled = false;
+                        nextBtn.style.opacity = '1';
+                        nextBtn.style.cursor = 'pointer';
+                    }
+                };
+                optionsList.appendChild(btn);
+            });
+
+            // Update Navigation Buttons State
+            const prevBtn = document.getElementById('c-prev-btn');
+            const nextBtn = document.getElementById('c-next-btn');
+
+            if (prevBtn) {
+                if (cIndex === 0) {
+                    prevBtn.disabled = true;
+                    prevBtn.style.opacity = '0.5';
+                    prevBtn.style.cursor = 'not-allowed';
+                    prevBtn.style.backgroundColor = '#F0ECE4';
+                } else {
+                    prevBtn.disabled = false;
+                    prevBtn.style.opacity = '1';
+                    prevBtn.style.cursor = 'pointer';
+                    prevBtn.style.backgroundColor = '#FFFFFF';
+                }
+            }
+
+            if (nextBtn) {
+                if (cIndex === cQuestions.length - 1) {
+                    nextBtn.textContent = 'See Results';
+                } else {
+                    nextBtn.textContent = 'Next';
+                }
+
+                if (cAnswers[cIndex] === null) {
+                    nextBtn.disabled = true;
+                    nextBtn.style.opacity = '0.5';
+                    nextBtn.style.cursor = 'not-allowed';
+                } else {
+                    nextBtn.disabled = false;
+                    nextBtn.style.opacity = '1';
+                    nextBtn.style.cursor = 'pointer';
+                }
+            }
+        }
+
+        function prevCircadianQuestion() {
+            if (cIndex > 0) {
+                cIndex--;
+                loadCircadianQuestion();
+            }
+        }
+
+        function nextCircadianQuestion() {
+            if (cAnswers[cIndex] !== null) {
+                if (cIndex === cQuestions.length - 1) {
+                    showCircadianResult();
+                } else {
+                    cIndex++;
+                    loadCircadianQuestion();
+                }
+            }
+        }
+
+        function showCircadianResult() {
+            document.getElementById('c-quiz-progress-fill').style.width = `100%`;
+            document.getElementById('c-quiz-progress-text').textContent = `Quiz Complete!`;
+            
+            const cScores = { lion: 0, bear: 0, wolf: 0, dolphin: 0 };
+            cAnswers.forEach(weight => {
+                if (weight) cScores[weight]++;
+            });
+
+            let dominant = 'bear';
+            let maxScore = -1;
+            for (const key in cScores) {
+                if (cScores[key] > maxScore) {
+                    maxScore = cScores[key];
+                    dominant = key;
+                }
+            }
+            const results = {
+                lion: {
+                    title: "Lion Chronotype (Early Bird)",
+                    desc: "You naturally wake up early and are most productive in the morning. Your energy peaks between 8:00 AM and 12:00 PM, and you tend to feel tired early in the evening.",
+                    tips: "Schedule your high-focus cognitive work before noon, exercise in the morning, and start winding down by 9:00 PM."
+                },
+                bear: {
+                    title: "Bear Chronotype (Solar Alignment)",
+                    desc: "Your energy rhythm aligns with the sun. You wake up comfortably in the morning and go to sleep easily. Your peak productivity hours are between 10:00 AM and 2:00 PM.",
+                    tips: "Complete deep work in the late morning, take a brief walk during the mid-afternoon slump (2 PM), and aim for 8 hours of sleep starting around 10:30 PM."
+                },
+                wolf: {
+                    title: "Wolf Chronotype (Night Owl)",
+                    desc: "You are a night owl. Waking up early is difficult, and your energy peaks later in the day. Your most creative and productive hours are between 5:00 PM and 10:00 PM.",
+                    tips: "Avoid scheduling important meetings before 10 AM, use late afternoons for creative projects, and maintain a consistent sleep routine even if you stay up late."
+                },
+                dolphin: {
+                    title: "Dolphin Chronotype (Insomniac / Variable)",
+                    desc: "You have a light, fragmented sleep pattern and often wake up feeling tired. Your mental alertness peaks in the late morning and early afternoon.",
+                    tips: "Practice relaxing bedtime routines to calm Vata, avoid screen time after 8:30 PM, and exercise in the early afternoon to build physical fatigue for better sleep."
+                }
+            };
+            const res = results[dominant];
+            const qCard = document.getElementById('circadian-quiz-card');
+            qCard.innerHTML = `
+                <div class="quiz-result-wrapper">
+                    <span class="quiz-result-badge">Chronotype Result</span>
+                    <h4 class="quiz-result-title">${res.title}</h4>
+                    <p style="font-family: var(--font-sans), sans-serif; font-size: 16px; line-height: 1.7; color: #1D1D1D; margin-bottom: 16px;">${res.desc}</p>
+                    <p style="font-family: var(--font-sans), sans-serif; font-size: 15px; line-height: 1.7; color: #4F8657; font-weight: 700; margin-bottom: 24px;">ðŸ’¡ Recommendation: ${res.tips}</p>
+                    <button class="btn-book-expert" style="width: auto; padding: 0 32px;" onclick="resetCircadianQuiz()">Retake Quiz</button>
+                </div>
+            `;
+        }
+
+        function resetCircadianQuiz() {
+            cIndex = 0;
+            cAnswers = new Array(cQuestions.length).fill(null);
+            const qCard = document.getElementById('circadian-quiz-card');
+            qCard.innerHTML = `
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-sans), sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #666666;">
+                    <span id="c-quiz-progress-text">Question 1 of 10</span>
+                    <span>Daily Rhythm</span>
+                </div>
+                <div class="quiz-progress-bar-bg">
+                    <div class="quiz-progress-bar-fill" id="c-quiz-progress-fill"></div>
+                </div>
+                <div id="c-question-block">
+                    <h4 id="c-question-title" style="font-family: var(--font-heading), serif; font-size: 24px; color: #1D1D1D; line-height: 1.35; margin-bottom: 20px;">When do you naturally wake up without an alarm on a free day?</h4>
+                    <div class="quiz-options-list" id="c-options-list"></div>
+                    <div class="quiz-nav-buttons" style="display: flex; justify-content: space-between; margin-top: 30px; gap: 16px; flex-wrap: wrap;">
+                        <button id="c-prev-btn" class="btn btn-outline" style="flex: 1; min-width: 120px; border-color: #E7E1D5; color: #666666; border-radius: 9999px; height: 48px; font-weight: 700; background-color: #FFFFFF; transition: all 0.2s;" onclick="prevCircadianQuestion()">Previous</button>
+                        <button id="c-next-btn" class="btn" style="flex: 1; min-width: 120px; background-color: #4F8657; color: #FFFFFF; border-radius: 9999px; height: 48px; border: none; font-weight: 700; transition: all 0.2s;" onclick="nextCircadianQuestion()">Next</button>
+                    </div>
+                </div>
+            `;
+            loadCircadianQuestion();
+        }
+
+        // Ayurvedic Dosha Quiz Logic
+        const dQuestions = [
+            {
+                q: "How would you describe your physical build?",
+                category: "Body Frame",
+                opts: ["Thin, light, bony; find it hard to gain weight", "Medium, muscular, well-proportioned", "Heavy, broad, sturdy; gain weight easily"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "What is your skin's typical texture and temperature?",
+                category: "Skin Type",
+                opts: ["Dry, rough, cool, prone to cracking", "Soft, warm, sensitive, reddish, prone to acne", "Thick, oily, cool, smooth, pale"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "How would you describe your hair?",
+                category: "Hair Structure",
+                opts: ["Dry, curly, thin, frizzy, dark", "Fine, straight, soft, baldness or grey early", "Thick, abundant, oily, wavy, lustrous"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "What is your sleep pattern like?",
+                category: "Sleep Pattern",
+                opts: ["Light, fitful, easily disturbed, wakes up often", "Sound, moderate, average duration (7-8 hours)", "Deep, heavy, long hours, hard to wake up"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "How do you typically react to stressful situations?",
+                category: "Stress Reaction",
+                opts: ["Anxious, worried, fearful, nervous", "Angry, irritable, impatient, competitive", "Calm, quiet, slow to react, stable, peaceful"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "Describe your appetite and digestive fire (Agni):",
+                category: "Appetite & Digestion",
+                opts: ["Irregular, variable, frequent bloating, gas or constipation", "Strong, intense, can't tolerate delayed meals, frequent acidity", "Slow, steady, can easily skip meals, slow digestion"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "What is your preferred weather climate?",
+                category: "Climate Preference",
+                opts: ["Dislike cold, windy weather; love warm heat", "Dislike hot, humid weather; love cool environments", "Dislike damp, cold weather; love dry heat"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "How do you speak and communicate?",
+                category: "Speech & Action",
+                opts: ["Fast, talkative, jumps between topics quickly", "Sharp, clear, argumentative, precise, direct", "Slow, sweet, deliberate, peaceful, a good listener"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "Describe your memory and learning process:",
+                category: "Memory & Mind",
+                opts: ["Learn quickly, but forget just as quickly", "Learn systematically, remember details for a long time", "Learn slowly, but once learned, never forget"],
+                weights: ["vata", "pitta", "kapha"]
+            },
+            {
+                q: "What is your daily energy level like?",
+                category: "Energy Levels",
+                opts: ["Fluctuating, bursts of energy followed by sudden fatigue", "Strong, focused, steady drive throughout the day", "Slow start, highly stable, good physical endurance"],
+                weights: ["vata", "pitta", "kapha"]
+            }
+        ];
+
+        let dIndex = 0;
+        let dAnswers = new Array(dQuestions.length).fill(null);
+
+        function loadDoshaQuestion() {
+            if (dIndex >= dQuestions.length) {
+                showDoshaResult();
+                return;
+            }
+            const progressPct = ((dIndex) / dQuestions.length) * 100;
+            document.getElementById('d-quiz-progress-fill').style.width = `${progressPct}%`;
+            document.getElementById('d-quiz-progress-text').textContent = `Question ${dIndex + 1} of ${dQuestions.length} &bull; ${dQuestions[dIndex].category}`;
+            const qData = dQuestions[dIndex];
+            document.getElementById('d-question-title').textContent = qData.q;
+            const optionsList = document.getElementById('d-options-list');
+            optionsList.innerHTML = '';
+            
+            qData.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-quiz-option';
+                if (dAnswers[dIndex] === qData.weights[idx]) {
+                    btn.classList.add('selected');
+                }
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    const siblingBtns = optionsList.querySelectorAll('.btn-quiz-option');
+                    siblingBtns.forEach(s => s.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    
+                    dAnswers[dIndex] = qData.weights[idx];
+                    
+                    // Enable Next button
+                    const nextBtn = document.getElementById('d-next-btn');
+                    if (nextBtn) {
+                        nextBtn.disabled = false;
+                        nextBtn.style.opacity = '1';
+                        nextBtn.style.cursor = 'pointer';
+                    }
+                };
+                optionsList.appendChild(btn);
+            });
+
+            // Update Navigation Buttons State
+            const prevBtn = document.getElementById('d-prev-btn');
+            const nextBtn = document.getElementById('d-next-btn');
+
+            if (prevBtn) {
+                if (dIndex === 0) {
+                    prevBtn.disabled = true;
+                    prevBtn.style.opacity = '0.5';
+                    prevBtn.style.cursor = 'not-allowed';
+                    prevBtn.style.backgroundColor = '#F0ECE4';
+                } else {
+                    prevBtn.disabled = false;
+                    prevBtn.style.opacity = '1';
+                    prevBtn.style.cursor = 'pointer';
+                    prevBtn.style.backgroundColor = '#FFFFFF';
+                }
+            }
+
+            if (nextBtn) {
+                if (dIndex === dQuestions.length - 1) {
+                    nextBtn.textContent = 'See Results';
+                } else {
+                    nextBtn.textContent = 'Next';
+                }
+
+                if (dAnswers[dIndex] === null) {
+                    nextBtn.disabled = true;
+                    nextBtn.style.opacity = '0.5';
+                    nextBtn.style.cursor = 'not-allowed';
+                } else {
+                    nextBtn.disabled = false;
+                    nextBtn.style.opacity = '1';
+                    nextBtn.style.cursor = 'pointer';
+                }
+            }
+        }
+
+        function prevDoshaQuestion() {
+            if (dIndex > 0) {
+                dIndex--;
+                loadDoshaQuestion();
+            }
+        }
+
+        function nextDoshaQuestion() {
+            if (dAnswers[dIndex] !== null) {
+                if (dIndex === dQuestions.length - 1) {
+                    showDoshaResult();
+                } else {
+                    dIndex++;
+                    loadDoshaQuestion();
+                }
+            }
+        }
+
+        function showDoshaResult() {
+            document.getElementById('d-quiz-progress-fill').style.width = `100%`;
+            document.getElementById('d-quiz-progress-text').textContent = `Quiz Complete!`;
+            
+            const dScores = { vata: 0, pitta: 0, kapha: 0 };
+            dAnswers.forEach(weight => {
+                if (weight) dScores[weight]++;
+            });
+
+            let dominant = 'vata';
+            let maxScore = -1;
+            for (const key in dScores) {
+                if (dScores[key] > maxScore) {
+                    maxScore = dScores[key];
+                    dominant = key;
+                }
+            }
+            const results = {
+                vata: {
+                    title: "Vata Dosha (Wind & Space)",
+                    desc: "You possess a dominant Vata constitution. This means you are creative, energetic, and thin-framed. When in balance, you are lively and vibrant, but when out of balance, you are prone to anxiety, dry skin, and irregular digestion.",
+                    tips: "Eat warm, grounding foods, maintain a regular daily routine, and practice calming meditation."
+                },
+                pitta: {
+                    title: "Pitta Dosha (Fire & Water)",
+                    desc: "You possess a dominant Pitta constitution. This means you are sharp-witted, focused, and medium-framed. When in balance, you are a natural leader with a strong digestive fire, but when out of balance, you are prone to anger, skin rashes, and acidity.",
+                    tips: "Eat cooling, sweet, and bitter foods, avoid hot spices, and spend time in nature."
+                },
+                kapha: {
+                    title: "Kapha Dosha (Earth & Water)",
+                    desc: "You possess a dominant Kapha constitution. This means you are sturdy, calm, and broad-framed. When in balance, you are loving, loyal, and possess great endurance, but when out of balance, you are prone to lethargy, weight gain, and congestion.",
+                    tips: "Eat warm, light, and spicy foods, engage in vigorous daily exercise, and seek variety."
+                }
+            };
+            const res = results[dominant];
+            const doshaCard = document.getElementById('dosha-quiz-card');
+            doshaCard.innerHTML = `
+                <div class="quiz-result-wrapper">
+                    <span class="quiz-result-badge" style="background-color: #DDF2B8; color: #1D1D1D;">Ayurvedic Dosha Result</span>
+                    <h4 class="quiz-result-title">${res.title}</h4>
+                    <p style="font-family: var(--font-sans), sans-serif; font-size: 16px; line-height: 1.7; color: #1D1D1D; margin-bottom: 16px;">${res.desc}</p>
+                    <p style="font-family: var(--font-sans), sans-serif; font-size: 15px; line-height: 1.7; color: #4F8657; font-weight: 700; margin-bottom: 24px;">ðŸ’¡ Recommendation: ${res.tips}</p>
+                    <button class="btn-book-expert" style="width: auto; padding: 0 32px;" onclick="resetDoshaQuiz()">Retake Quiz</button>
+                </div>
+            `;
+        }
+
+        function resetDoshaQuiz() {
+            dIndex = 0;
+            dAnswers = new Array(dQuestions.length).fill(null);
+            const doshaCard = document.getElementById('dosha-quiz-card');
+            doshaCard.innerHTML = `
+                <div style="display: flex; justify-content: space-between; font-family: var(--font-sans), sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #666666;">
+                    <span id="d-quiz-progress-text">Question 1 of 10 &bull; Body Frame</span>
+                    <span>Dosha Constitution</span>
+                </div>
+                <div class="quiz-progress-bar-bg">
+                    <div class="quiz-progress-bar-fill" id="d-quiz-progress-fill"></div>
+                </div>
+                <div id="d-question-block">
+                    <h4 id="d-question-title" style="font-family: var(--font-heading), serif; font-size: 24px; color: #1D1D1D; line-height: 1.35; margin-bottom: 20px;">How would you describe your physical build?</h4>
+                    <div class="quiz-options-list" id="d-options-list"></div>
+                    <div class="quiz-nav-buttons" style="display: flex; justify-content: space-between; margin-top: 30px; gap: 16px; flex-wrap: wrap;">
+                        <button id="d-prev-btn" class="btn btn-outline" style="flex: 1; min-width: 120px; border-color: #E7E1D5; color: #666666; border-radius: 9999px; height: 48px; font-weight: 700; background-color: #FFFFFF; transition: all 0.2s;" onclick="prevDoshaQuestion()">Previous</button>
+                        <button id="d-next-btn" class="btn" style="flex: 1; min-width: 120px; background-color: #4F8657; color: #FFFFFF; border-radius: 9999px; height: 48px; border: none; font-weight: 700; transition: all 0.2s;" onclick="nextDoshaQuestion()">Next</button>
+                    </div>
+                </div>
+            `;
+            loadDoshaQuestion();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCircadianQuestion();
+            loadDoshaQuestion();
+        });
+    </script>
+</body>
+</html>
+
+
