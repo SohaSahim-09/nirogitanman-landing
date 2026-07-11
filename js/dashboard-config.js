@@ -4,9 +4,9 @@
  * Single source of truth for the deployed Dashboard URL.
  * To update the dashboard URL in the future, change only this one constant.
  *
- * NOTE: Do NOT call initDashboardLinks() from this file directly.
- * It is called by main.js AFTER the header/footer have been injected
- * into the DOM (the fetch is async, so DOMContentLoaded is too early).
+ * IMPORTANT: initDashboardLinks() is called by main.js AFTER the header/footer
+ * have been injected into the DOM via async fetch. Do NOT call it from a
+ * DOMContentLoaded listener — at that point the header elements don't exist yet.
  */
 
 const DASHBOARD_URL = 'https://nirogitanman-dashboard.vercel.app';
@@ -19,63 +19,71 @@ const DASHBOARD_ROUTES = {
   experts:      DASHBOARD_URL + '/patient',
   appointments: DASHBOARD_URL + '/patient',
   profile:      DASHBOARD_URL + '/patient/profile',
-  planSignup:   (planName) => DASHBOARD_URL + '/signup?plan=' + encodeURIComponent(planName),
+  planSignup:   function(planName) {
+    return DASHBOARD_URL + '/signup?plan=' + encodeURIComponent(planName);
+  },
 };
 
 /**
  * Wire up all dashboard-redirect buttons and links.
- * MUST be called AFTER header.html and footer.html have been
- * injected into the DOM (i.e., from inside loadSharedElements() in main.js).
+ * MUST be called AFTER header.html and footer.html are injected into the DOM.
+ * Called from loadSharedElements() in main.js.
  */
 function initDashboardLinks() {
-  // Helper: redirect on click, prevent default # jump
-  function redirectTo(el, url) {
+  /* ── Helper ──────────────────────────────────────────────────────────────
+     setLink(id, url)
+     - Sets the href attribute directly on <a> elements so the browser
+       treats them as real links (hover preview, keyboard navigation,
+       right-click → "Open in new tab" all work correctly).
+     - Also attaches a click listener with preventDefault() + location.href
+       as a belt-and-suspenders fallback for non-anchor elements (buttons).
+  ──────────────────────────────────────────────────────────────────────── */
+  function setLink(id, url) {
+    var el = document.getElementById(id);
     if (!el) return;
-    el.addEventListener('click', (e) => {
+    // Set the href directly — simplest and most reliable approach for <a> tags
+    el.href = url;
+    // Belt-and-suspenders: also handle via JS in case the href alone isn't
+    // followed (e.g. if something upstream called preventDefault on the element)
+    el.addEventListener('click', function(e) {
       e.preventDefault();
       window.location.href = url;
     });
-    // Also set href so it shows in status bar on hover
-    if (el.tagName === 'A') el.setAttribute('href', url);
   }
 
-  // --- Navbar: Login button ---
-  redirectTo(document.getElementById('nav-login-btn'), DASHBOARD_ROUTES.login);
+  // ── Navbar CTA buttons (injected from header.html) ──────────────────────
+  setLink('nav-login-btn',     DASHBOARD_ROUTES.login);
+  setLink('nav-get-started-btn', DASHBOARD_ROUTES.signup);
+  setLink('nav-dashboard-btn', DASHBOARD_ROUTES.home);
 
-  // --- Navbar: Get Started / Signup button ---
-  redirectTo(document.getElementById('nav-signup-btn'), DASHBOARD_ROUTES.signup);
+  // ── Footer "Join Us" CTA (injected from footer.html) ────────────────────
+  setLink('footer-join-cta', DASHBOARD_ROUTES.signup);
 
-  // --- Navbar: Dashboard shortcut icon ---
-  redirectTo(document.getElementById('nav-dashboard-btn'), DASHBOARD_ROUTES.home);
+  // ── Index page: Hero CTAs ────────────────────────────────────────────────
+  setLink('hero-primary-cta',             DASHBOARD_ROUTES.signup);
+  setLink('hero-book-consultation-cta',   DASHBOARD_ROUTES.book);
 
-  // --- Footer: "Join Us" CTA for Doctors/Experts ---
-  redirectTo(document.getElementById('footer-join-cta'), DASHBOARD_ROUTES.signup);
+  // ── Services page: "Book a Consultation" button ──────────────────────────
+  setLink('view-doctors-btn', DASHBOARD_ROUTES.book);
 
-  // --- Index hero: "Start Your Healing Journey" CTA ---
-  redirectTo(document.getElementById('hero-primary-cta'), DASHBOARD_ROUTES.signup);
-
-  // --- Index hero-right: "Book Consultation" pill button ---
-  redirectTo(document.getElementById('hero-book-consultation-cta'), DASHBOARD_ROUTES.book);
-
-  // --- Services page: "Book a Consultation" button ---
-  redirectTo(document.getElementById('view-doctors-btn'), DASHBOARD_ROUTES.book);
-
-  // --- Wellness Experts page: every "Book Now" button ---
-  document.querySelectorAll('.btn-book-expert').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  // ── Wellness Experts page: "Book Now" buttons (class-based) ─────────────
+  document.querySelectorAll('.btn-book-expert').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
       e.preventDefault();
       window.location.href = DASHBOARD_ROUTES.book;
     });
   });
 
-  // --- Membership page: "Choose Plan" buttons ---
-  document.querySelectorAll('.btn-pricing-action').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  // ── Membership page: "Choose Plan" buttons (class-based) ─────────────────
+  document.querySelectorAll('.btn-pricing-action').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
       e.preventDefault();
-      const card = btn.closest('.pricing-card-item');
-      const planTitle = card ? card.querySelector('.pricing-card-title') : null;
-      const planName = planTitle ? planTitle.textContent.trim() : 'Starter';
+      var card = btn.closest('.pricing-card-item');
+      var planTitle = card ? card.querySelector('.pricing-card-title') : null;
+      var planName = planTitle ? planTitle.textContent.trim() : 'Starter';
       window.location.href = DASHBOARD_ROUTES.planSignup(planName);
     });
   });
+
+  console.log('[Dashboard] initDashboardLinks() wired up successfully.');
 }
