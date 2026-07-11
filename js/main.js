@@ -67,6 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
             highlightActiveNavLink();
             initSmoothScrolling();
             initContactForm();
+            // Wire up all dashboard redirect buttons now that header/footer are in the DOM
+            if (typeof initDashboardLinks === 'function') {
+                initDashboardLinks();
+            }
         } catch (e) {
             console.error("Error loading shared elements:", e);
         }

@@ -426,6 +426,32 @@ ul {
     border-radius: 4px;
 }
 
+/* Dashboard shortcut button in the navbar */
+.btn-dashboard-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-primary, #2D4A34);
+    background: var(--color-primary-light, #EAF1EB);
+    border: 1.5px solid var(--color-primary, #2D4A34);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    white-space: nowrap;
+}
+.btn-dashboard-icon:hover {
+    background: var(--color-primary, #2D4A34);
+    color: #fff;
+    transform: translateY(-1px);
+}
+.btn-dashboard-icon svg {
+    flex-shrink: 0;
+    stroke: currentColor;
+}
+
 .burger-menu {
     display: none;
     flex-direction: column;
